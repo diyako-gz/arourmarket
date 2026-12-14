@@ -215,7 +215,8 @@ export default function HomePage() {
   );
 
   const visibleItems = useMemo(
-    () => items.filter((i) => !i.hidden && !hiddenCatSet.has(norm(i.category))),
+    () =>
+      items.filter((i) => !i.hidden && !hiddenCatSet.has(norm(i.category))),
     [items, hiddenCatSet],
   );
 
@@ -235,9 +236,7 @@ export default function HomePage() {
     return allCats
       .map((name) => ({
         name,
-        items: visibleItems.filter(
-          (item) => norm(item.category) === norm(name),
-        ),
+        items: visibleItems.filter((item) => norm(item.category) === norm(name)),
       }))
       .filter((g) => g.items.length > 0);
   }, [menuCategories, visibleItems, hiddenCatSet]);
@@ -250,8 +249,7 @@ export default function HomePage() {
     const t = window.setTimeout(() => {
       const el = resultsRef.current;
       if (!el) return;
-      const top =
-        el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+      const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }, 380);
     return () => window.clearTimeout(t);
@@ -497,7 +495,7 @@ export default function HomePage() {
                 <img
                   src="/images/A.Four-09.png"
                   alt="AFOUR"
-                  className="absolute left-1/2 top-1/2 z-10 w-[min(400px,82vw)] h-[280px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)]"
+                  className="absolute left-1/2 top-1/2 z-10 w-[min(400px,82vw)] h-[280px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain"
                 />
               </div>
 
@@ -556,6 +554,9 @@ export default function HomePage() {
                   <h2 className="text-[21px] font-bold tracking-tight">
                     دسته‌بندی‌ها
                   </h2>
+                  <span className="text-[11px] font-light text-[#14382E]/55">
+                    {fa(visibleItems.length)} آیتم
+                  </span>
                 </div>
 
                 <div className="mt-4">
@@ -570,9 +571,7 @@ export default function HomePage() {
 
                 <div
                   className={`grid transition-[grid-template-rows] duration-500 ease-out ${
-                    panelOpen && !searching
-                      ? "grid-rows-[1fr]"
-                      : "grid-rows-[0fr]"
+                    panelOpen && !searching ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
                 >
                   <div className="overflow-hidden">
@@ -800,9 +799,7 @@ function ViewSwitch({
             aria-label={label}
             aria-pressed={on}
             className={`grid h-11 w-12 place-items-center rounded-full transition-all duration-300 ${
-              on
-                ? "bg-[#1D4D3F] text-[#F3E3C3] shadow-[0_6px_14px_rgba(29,77,63,0.3)]"
-                : "text-[#14382E]/45"
+              on ? "bg-[#1D4D3F] text-[#F3E3C3] shadow-[0_6px_14px_rgba(29,77,63,0.3)]" : "text-[#14382E]/45"
             }`}
           >
             <Icon size={20} strokeWidth={1.8} />
@@ -1088,19 +1085,15 @@ function MenuCard({
     );
   }
 
-  const large = mode === "large";
-  const aspect = "aspect-square";
-
   return (
     <article
       style={enterStyle}
-      className={`fade-in group relative overflow-hidden rounded-[30px] bg-[#1c140b] shadow-[0_18px_40px_rgba(20,56,46,0.18)] ${
-        wide ? "col-span-2" : ""
-      }`}
+      className="fade-in group flex min-w-0 flex-col overflow-hidden rounded-[32px] border border-[#E9E1D1]/70 bg-[#FAFAF8] shadow-[0_18px_44px_rgba(60,40,15,0.1)]"
     >
-      <div className={`relative ${aspect}`}>
+      <div className="px-2.5 pt-2.5">
+        <div className="relative aspect-square overflow-hidden rounded-[24px] bg-[#F1ECE1]">
         <Thumb item={item} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#150e07]/90 via-[#150e07]/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/10 to-transparent" />
         <SaveButton
           saved={saved}
           onToggle={onToggle}
@@ -1108,26 +1101,31 @@ function MenuCard({
           className="absolute left-3 top-3"
         />
         {showCategory && (
-          <span className="absolute right-3 top-3 rounded-full bg-[#1c140b]/60 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+          <span className="absolute right-3 top-3 rounded-full bg-[#1c140b]/55 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md">
             {item.category}
           </span>
         )}
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white">
-          <div className="min-w-0">
-            <h3
-              className={`line-clamp-2 font-bold leading-7 ${
-                large || wide ? "text-[19px] tracking-tight" : "text-[14px]"
-              }`}
-            >
-              {item.title}
-            </h3>
-            {(large || wide) && (
-              <p className="mt-0.5 line-clamp-1 text-[11px] font-light text-white/70">
-                {desc}
-              </p>
-            )}
+      </div>
+      </div>
+
+      <div className="flex flex-col gap-1.5 bg-gradient-to-b from-[#FAFAF8] to-[#F4EFE5] px-4 pb-3.5 pt-3">
+        <h3 className="line-clamp-1 text-[17px] font-bold leading-7 tracking-tight text-[#14382E]">
+          {item.title}
+        </h3>
+        <p className="line-clamp-1 text-[12px] font-light leading-5 text-[#14382E]/60">
+          {desc}
+        </p>
+        <div className="mt-1 flex items-center justify-between gap-3 border-t border-[#CD9E6A]/25 pt-3.5">
+          <span className="inline-flex items-center gap-2.5 text-[14px] font-bold tracking-[1px] text-[#14382E]">
+            <span className="h-2 w-2 rounded-full bg-[#CD9E6A]" />
+            قیمت
+          </span>
+          <div className="flex items-baseline gap-1.5 rounded-2xl bg-[#1D4D3F]/[0.06] px-4 py-2.5">
+            <span className="text-[22px] font-bold leading-none tabular-nums text-[#1D4D3F]">
+              {formatPrice(item.price)}
+            </span>
+            <span className="text-[13px] font-light text-[#14382E]/60">تومان</span>
           </div>
-          <Price value={item.price} small={!large && !wide} onPhoto />
         </div>
       </div>
     </article>
