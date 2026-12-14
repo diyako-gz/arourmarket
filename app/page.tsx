@@ -215,8 +215,7 @@ export default function HomePage() {
   );
 
   const visibleItems = useMemo(
-    () =>
-      items.filter((i) => !i.hidden && !hiddenCatSet.has(norm(i.category))),
+    () => items.filter((i) => !i.hidden && !hiddenCatSet.has(norm(i.category))),
     [items, hiddenCatSet],
   );
 
@@ -236,7 +235,9 @@ export default function HomePage() {
     return allCats
       .map((name) => ({
         name,
-        items: visibleItems.filter((item) => norm(item.category) === norm(name)),
+        items: visibleItems.filter(
+          (item) => norm(item.category) === norm(name),
+        ),
       }))
       .filter((g) => g.items.length > 0);
   }, [menuCategories, visibleItems, hiddenCatSet]);
@@ -249,7 +250,8 @@ export default function HomePage() {
     const t = window.setTimeout(() => {
       const el = resultsRef.current;
       if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+      const top =
+        el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }, 380);
     return () => window.clearTimeout(t);
@@ -571,7 +573,9 @@ export default function HomePage() {
 
                 <div
                   className={`grid transition-[grid-template-rows] duration-500 ease-out ${
-                    panelOpen && !searching ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    panelOpen && !searching
+                      ? "grid-rows-[1fr]"
+                      : "grid-rows-[0fr]"
                   }`}
                 >
                   <div className="overflow-hidden">
@@ -799,7 +803,9 @@ function ViewSwitch({
             aria-label={label}
             aria-pressed={on}
             className={`grid h-11 w-12 place-items-center rounded-full transition-all duration-300 ${
-              on ? "bg-[#1D4D3F] text-[#F3E3C3] shadow-[0_6px_14px_rgba(29,77,63,0.3)]" : "text-[#14382E]/45"
+              on
+                ? "bg-[#1D4D3F] text-[#F3E3C3] shadow-[0_6px_14px_rgba(29,77,63,0.3)]"
+                : "text-[#14382E]/45"
             }`}
           >
             <Icon size={20} strokeWidth={1.8} />
@@ -1092,20 +1098,20 @@ function MenuCard({
     >
       <div className="px-2.5 pt-2.5">
         <div className="relative aspect-square overflow-hidden rounded-[24px] bg-[#F1ECE1]">
-        <Thumb item={item} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/10 to-transparent" />
-        <SaveButton
-          saved={saved}
-          onToggle={onToggle}
-          onPhoto
-          className="absolute left-3 top-3"
-        />
-        {showCategory && (
-          <span className="absolute right-3 top-3 rounded-full bg-[#1c140b]/55 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md">
-            {item.category}
-          </span>
-        )}
-      </div>
+          <Thumb item={item} />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/10 to-transparent" />
+          <SaveButton
+            saved={saved}
+            onToggle={onToggle}
+            onPhoto
+            className="absolute left-3 top-3"
+          />
+          {showCategory && (
+            <span className="absolute right-3 top-3 rounded-full bg-[#1c140b]/55 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+              {item.category}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-col gap-1.5 bg-gradient-to-b from-[#FAFAF8] to-[#F4EFE5] px-4 pb-3.5 pt-3">
@@ -1124,7 +1130,9 @@ function MenuCard({
             <span className="text-[22px] font-bold leading-none tabular-nums text-[#1D4D3F]">
               {formatPrice(item.price)}
             </span>
-            <span className="text-[13px] font-light text-[#14382E]/60">تومان</span>
+            <span className="text-[13px] font-light text-[#14382E]/60">
+              تومان
+            </span>
           </div>
         </div>
       </div>
@@ -1262,17 +1270,19 @@ function EmptyState({ saved, onBack }: { saved: boolean; onBack: () => void }) {
 //     </section>
 //   );
 // }
-/* ───────── تنظیمات؛ لینک‌ها را اینجا پر کنید ───────── */
 const CAFE_LINKS = {
-  instagram: "https://instagram.com/A.fourcenter",
-  telegram: "https://t.me/Afourcenter",
-  whatsapp: "", // مثال: "https://wa.me/989001234567"
+  instagram: "https://www.instagram.com/a.fourfoodmarket/",
+  telegram: "https://t.me/Afourfoodmarket",
+  whatsapp: "https://wa.me/989002854000",
 };
 
 const CAFE_PHONE = { display: "0283 254 4444", href: "tel:02832544444" };
+const CAFE_PHONES = [
+  { label: "ثابت", display: "0283 254 4444", href: "tel:02832544444" },
+  { label: "همراه", display: "0900 285 4000", href: "tel:09002854000" },
+];
 const CAFE_HOURS = { open: "۱۶:۰۰", close: "۲۴:۰۰", label: "همه روزه" };
 
-/* ───────── آیکون‌ها ───────── */
 function InstagramGlyph({ size = 20 }: { size?: number }) {
   return (
     <svg
@@ -1331,7 +1341,6 @@ function WhatsAppGlyph({ size = 20 }: { size?: number }) {
   );
 }
 
-/* ───────── کامپوننت‌های کمکی ───────── */
 function InfoItem({
   icon,
   label,
@@ -1396,7 +1405,6 @@ function SocialOrb({
   );
 }
 
-/* ───────── صفحه‌ی اطلاعات کافه ───────── */
 function CafeInfo() {
   const socials = [
     {
@@ -1421,8 +1429,7 @@ function CafeInfo() {
 
   return (
     <section className="min-h-[100svh] pb-44 pt-[max(env(safe-area-inset-top),14px)] text-[#14382E]">
-      {/* ───── هرو ───── */}
-      <div className="relative mx-3 overflow-hidden rounded-[40px] bg-[#143A30] px-6 pb-16 pt-14 text-center shadow-[0_40px_80px_-30px_rgba(14,42,34,0.75)]">
+      {/* <div className="relative mx-3 overflow-hidden rounded-[40px] bg-[#143A30] px-6 pb-16 pt-14 text-center shadow-[0_40px_80px_-30px_rgba(14,42,34,0.75)]">
         <div className="pointer-events-none absolute -right-28 -top-32 h-96 w-96 rounded-full bg-[#CD9E6A]/25 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#CD9E6A]/15 blur-[110px]" />
         <div
@@ -1452,9 +1459,8 @@ function CafeInfo() {
             </span>
           </div>
         </div>
-      </div>
+      </div> */}
 
-      {/* ───── اطلاعات ───── */}
       <div className="mt-14 px-6">
         <p className="text-[10.5px] font-semibold uppercase tracking-[3px] text-[#A07840]">
           درباره ما
@@ -1480,16 +1486,25 @@ function CafeInfo() {
         <InfoItem
           icon={<Phone size={17} strokeWidth={1.6} />}
           label="تماس"
-          href={CAFE_PHONE.href}
           last
         >
-          <span dir="ltr" className="inline-block">
-            {CAFE_PHONE.display}
+          <span className="flex flex-col items-start gap-2">
+            {CAFE_PHONES.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="inline-flex items-center gap-2.5 transition active:opacity-70"
+              >
+                {/* <span className="text-[11px] font-light text-[#14382E]/55">
+                  {phone.label}
+                </span> */}
+                <span dir="ltr">{phone.display}</span>
+              </a>
+            ))}
           </span>
         </InfoItem>
       </div>
 
-      {/* ───── شبکه‌های اجتماعی ───── */}
       {socials.length > 0 && (
         <>
           <div className="mt-14 px-6">
