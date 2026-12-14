@@ -556,9 +556,6 @@ export default function HomePage() {
                   <h2 className="text-[21px] font-bold tracking-tight">
                     دسته‌بندی‌ها
                   </h2>
-                  <span className="text-[11px] font-light text-[#14382E]/55">
-                    {fa(visibleItems.length)} آیتم
-                  </span>
                 </div>
 
                 <div className="mt-4">
@@ -1528,19 +1525,6 @@ function CafeInfo() {
           </div>
         </>
       )}
-
-      {/* ───── CTA ───── */}
-      <div className="mx-3 mt-14">
-        <a
-          href={CAFE_PHONE.href}
-          className="flex h-16 items-center justify-center gap-3 rounded-full bg-[#14382E] text-[14px] font-bold tracking-wide text-[#F3E3C3] shadow-[0_20px_40px_-14px_rgba(20,56,46,0.6)] transition active:scale-[0.98]"
-        >
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-[#CD9E6A]/20 text-[#E9C895]">
-            <Phone size={16} strokeWidth={1.8} />
-          </span>
-          تماس با کافه
-        </a>
-      </div>
     </section>
   );
 }
