@@ -497,7 +497,7 @@ export default function HomePage() {
                 <img
                   src="/images/A.Four-09.png"
                   alt="AFOUR"
-                  className="absolute left-1/2 top-1/2 z-10 w-[min(400px,82vw)] h-[280px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain"
+                  className="absolute left-1/2 top-1/2 z-10 w-[min(400px,82vw)] max-w-none h-52.5 -translate-x-1/2 -translate-y-1/2 object-contain"
                 />
               </div>
 
